@@ -27,7 +27,7 @@ def home(request):
     return render(request, 'index.html')
 
 # Set your Groq API Key
-os.environ["GROQ_API_KEY"] = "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"
+os.environ["GROQ_API_KEY"] = os.getenv("GROQ_API_KEY")
 
 class JinaAIEmbeddings(Embeddings):
     def __init__(self, api_key: str, model_name: str = "jina-embeddings-v3"):
@@ -84,7 +84,7 @@ def get_summary(request):
         docs = splitter.split_documents(documents)
 
         # Create embeddings & store in Chroma
-        embeddings = JinaAIEmbeddings("jina_3a4c1fedd6754e93973a3c47137019a2EfKAuW8AOcMcQfxBpmkZ04_8n8fO")
+        embeddings = JinaAIEmbeddings(os.getenv("JINA_API_KEY"))
         vectordb = Chroma.from_documents(docs, embeddings)
         
          # ✅ Store in global session dict
